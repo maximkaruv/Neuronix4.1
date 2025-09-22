@@ -5,6 +5,7 @@ import pickle
 
 class VectorStore:
     def __init__(self, filepath: str, dimension: int):
+        self.dimension = dimension
         self.filepath = filepath
         self.index = faiss.IndexIDMap(faiss.IndexFlatL2(dimension))
         self.id_map = {}
@@ -46,3 +47,7 @@ class VectorStore:
         faiss.write_index(self.index, self.filepath + ".index")
         with open(self.filepath + ".pkl", "wb") as f:
             pickle.dump(self.id_map, f)
+
+    def reset(self):
+        self.index = faiss.IndexIDMap(faiss.IndexFlatL2(self.dimension))
+        self.id_map.clear()

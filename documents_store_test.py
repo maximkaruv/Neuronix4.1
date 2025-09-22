@@ -1,4 +1,4 @@
-from documents_store import DocumentsStore
+from modules.documents_store import DocumentsStore
 
 store = DocumentsStore("documents.json")
 
@@ -10,4 +10,4 @@ print(store.get_all_ids())  # ['1', '2', '3']
 store.delete(2)
 store.save()
 
-# python documents_store_test.py
+### python documents_store_test.py

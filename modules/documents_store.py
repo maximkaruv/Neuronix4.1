@@ -29,3 +29,6 @@ class DocumentsStore:
     def save(self):
         with open(self.path, "w", encoding="utf-8") as f:
             json.dump(self.docs, f, ensure_ascii=False, indent=2)
+
+    def reset(self):
+        self.docs.clear()
